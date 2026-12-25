@@ -17,7 +17,7 @@ A minimal framework in C to provide publish/subscribe facilities and message bri
 4. message_subscribe() subscribes MessageHandlers (to receive deserialized inbound messages)
 5. Call bridge_receive_frame() on message frame receive, to deserialize and publish message to subscribed handlers.
 6. Call message_publish(MsgType_subscribers, &msg, src_ctx) to publish message to all subscribed handlers.
-7. If a FrameEndpoint is subscribed, it will deserialize the message and trigger its defined frame_handler.
+7. If a FrameEndpoint is subscribed, it will serialize the message and trigger its defined frame_handler.
 8. See [loop back test example](./src/test.c).
 
 ## Demo

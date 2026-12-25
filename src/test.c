@@ -3,7 +3,9 @@
 static char buf[100];
 
 int frame_handler(const void* frame, int len, void* context) {
-    printf("loopback frame: id %d len %d buf %p ctx %p\n", *(uint16_t*) frame, len, frame, context);
+    uint16_t id;
+    uint16_t_deserialize(&id, (const uint8_t*) frame);
+    printf("loopback frame: id %u len %d buf %p ctx %p\n", id, len, frame, context);
     bridge_receive_frame(frame, len, context);
     return 0;
 }
@@ -21,8 +23,8 @@ int message_b_handler(const void* message, const void* src_ctx, void* dst_ctx) {
 }
 
 int main() {
-    message_subscribe(MsgA_subscribers, message_a_handler, NULL);
-    message_subscribe(MsgB_subscribers, message_b_handler, NULL);
+    message_subscribe(MsgA_subscribers, MsgA_MAX_SUBS, message_a_handler, NULL);
+    message_subscribe(MsgB_subscribers, MsgB_MAX_SUBS, message_b_handler, NULL);
     BRIDGE_SUBSCRIBE_ENDPOINT(MsgA, frame_handler, NULL);
     BRIDGE_SUBSCRIBE_ENDPOINT(MsgB, frame_handler, NULL);
 
